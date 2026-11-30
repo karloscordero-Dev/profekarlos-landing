@@ -163,6 +163,7 @@ const Programs = () => {
                                                     value: plan.id === 'intensivo' ? 339000 : 449000,
                                                     currency: 'CLP'
                                                 });
+                                                window.ttq.track('Contact', { content_name: plan.title });
                                             }
                                         }
                                     }}
