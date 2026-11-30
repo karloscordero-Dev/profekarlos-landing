@@ -53,7 +53,16 @@ const Hero = () => {
                             <div className="flex flex-col sm:flex-row gap-5">
                                 <motion.a
                                     href="#programas"
-                                    onClick={() => window.fbq('track', 'Lead')}
+                                    onClick={() => {
+                                        if (typeof window !== 'undefined') {
+                                            if (typeof window.fbq === 'function') {
+                                                window.fbq('track', 'Lead');
+                                            }
+                                            if (window.ttq && typeof window.ttq.track === 'function') {
+                                                window.ttq.track('ClickButton', { content_name: 'Postular a un cupo' });
+                                            }
+                                        }
+                                    }}
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
                                     className="group relative px-8 py-4 bg-brand-accent-gold text-brand-dark font-bold rounded-xl overflow-hidden hover:scale-105 transition-transform duration-300"

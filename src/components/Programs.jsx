@@ -153,8 +153,17 @@ const Programs = () => {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => {
-                                        if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
-                                            window.fbq('track', 'InitiateCheckout', { content_name: plan.title });
+                                        if (typeof window !== 'undefined') {
+                                            if (typeof window.fbq === 'function') {
+                                                window.fbq('track', 'InitiateCheckout', { content_name: plan.title });
+                                            }
+                                            if (window.ttq && typeof window.ttq.track === 'function') {
+                                                window.ttq.track('InitiateCheckout', {
+                                                    content_name: plan.title,
+                                                    value: plan.id === 'intensivo' ? 339000 : 449000,
+                                                    currency: 'CLP'
+                                                });
+                                            }
                                         }
                                     }}
                                     className={`inline-block w-full py-4 px-6 rounded-2xl font-bold text-base sm:text-lg tracking-wide transition-all duration-300 ${
