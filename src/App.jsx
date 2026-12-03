@@ -10,8 +10,16 @@ import YouTubeMethod from './components/YouTubeMethod';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
+import Gracias from './components/Gracias';
 
-function App() {
+function App({ pathname }) {
+    const currentPath =
+        pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
+
+    if (currentPath === '/gracias' || currentPath === '/gracias/') {
+        return <Gracias />;
+    }
+
     return (
         <div className="bg-brand-dark min-h-screen font-sans selection:bg-brand-accent-gold selection:text-brand-dark overflow-x-hidden">
             <Navbar />

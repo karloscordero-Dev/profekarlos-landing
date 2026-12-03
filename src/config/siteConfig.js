@@ -53,3 +53,40 @@ export function trackContact(channel, location) {
         window.ttq.track('Contact', { content_name: label });
     }
 }
+
+export function trackPurchase(planTitle, value, planKey = 'general') {
+    if (typeof window === 'undefined') return;
+
+    const storageKey = `pk_purchase_tracked_${planKey}`;
+    try {
+        if (window.sessionStorage && window.sessionStorage.getItem(storageKey)) {
+            return false;
+        }
+    } catch {
+        // Ignorar restricciones de sessionStorage en navegación privada
+    }
+
+    const payload = {
+        content_name: planTitle,
+        currency: 'CLP',
+        ...(value ? { value } : {})
+    };
+
+    if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Purchase', payload);
+    }
+
+    if (window.ttq && typeof window.ttq.track === 'function') {
+        window.ttq.track('CompletePayment', payload);
+    }
+
+    try {
+        if (window.sessionStorage) {
+            window.sessionStorage.setItem(storageKey, '1');
+        }
+    } catch {
+        // Ignorar restricciones de sessionStorage
+    }
+
+    return true;
+}

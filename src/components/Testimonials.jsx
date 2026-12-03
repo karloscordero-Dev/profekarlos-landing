@@ -175,6 +175,8 @@ const Testimonials = () => {
                                 <img
                                     src={profeKarlosPhoto}
                                     alt="Carlos Cordero — Profe Karlos, Licenciado en Lengua y Literatura y Profesor de la Universidad de Chile"
+                                    width={764}
+                                    height={1024}
                                     loading="lazy"
                                     decoding="async"
                                     className="w-full h-auto object-cover block"
