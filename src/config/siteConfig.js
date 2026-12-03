@@ -1,0 +1,55 @@
+// Configuración centralizada de enlaces, pagos y tracking de ProfeKarlos
+export const SITE_CONFIG = {
+    // Canales de contacto directo (SIN WhatsApp)
+    INSTAGRAM_DM_URL: 'https://ig.me/m/profekarlos86',
+    MESSENGER_URL: 'https://m.me/61579043777678',
+
+    // Redes sociales
+    INSTAGRAM_PROFILE_URL: 'https://www.instagram.com/profekarlos86/',
+    TIKTOK_URL: 'https://www.tiktok.com/@ficciones.australes',
+    YOUTUBE_URL: 'https://www.youtube.com/@ProfeKarlos86',
+
+    // Enlaces de pago Flow (Admisión 2027)
+    FLOW_INTENSIVO_URL: 'https://www.flow.cl/btn.php?token=r98cdbc3e02e7319ea5f4ffa0450d9dc32103132',
+    FLOW_ANUAL_URL: 'https://www.flow.cl/btn.php?token=u639ea6d98790f6c8cf75675f8b9acc05fa7be16',
+
+    // Opcional: completa tu correo si deseas mostrarlo en el footer
+    CONTACT_EMAIL: '',
+
+    // Opcional: enlace real a la app de ensayos si deseas mostrar "Acceso Alumnos" secundario
+    STUDENT_APP_URL: ''
+};
+
+export function trackInitiateCheckout(planTitle, value) {
+    if (typeof window === 'undefined') return;
+
+    if (typeof window.fbq === 'function') {
+        window.fbq('track', 'InitiateCheckout', {
+            content_name: planTitle,
+            value,
+            currency: 'CLP'
+        });
+    }
+
+    if (window.ttq && typeof window.ttq.track === 'function') {
+        window.ttq.track('InitiateCheckout', {
+            content_name: planTitle,
+            value,
+            currency: 'CLP'
+        });
+    }
+}
+
+export function trackContact(channel, location) {
+    if (typeof window === 'undefined') return;
+
+    const label = `${channel} - ${location}`;
+
+    if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Contact', { content_name: label });
+    }
+
+    if (window.ttq && typeof window.ttq.track === 'function') {
+        window.ttq.track('Contact', { content_name: label });
+    }
+}

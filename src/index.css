@@ -65,3 +65,9 @@ body {
     transition-behavior: allow-discrete;
   }
 }
+
+/* Native <dialog> lightbox backdrop */
+dialog.lightbox-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+}

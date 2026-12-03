@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { SITE_CONFIG, trackContact } from '../config/siteConfig';
 
 const FAQ = () => {
     const items = [
@@ -29,6 +30,34 @@ const FAQ = () => {
                         </li>
                     </ul>
                 </>
+            )
+        },
+        {
+            question: '¿Cuáles son los medios de pago disponibles?',
+            answer: (
+                <p>
+                    Puedes matricularte directamente a través de <strong className="text-white font-semibold">Flow</strong> con tarjeta de crédito (en las cuotas que más te acomoden) o débito. Si prefieres puedes pagar mediante <strong className="text-white font-semibold">transferencia bancaria directa</strong>, solo escríbeme por{' '}
+                    <a
+                        href={SITE_CONFIG.INSTAGRAM_DM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackContact('Instagram DM', 'FAQ Medios de Pago')}
+                        className="text-brand-accent-gold hover:underline underline-offset-4 font-medium"
+                    >
+                        Instagram
+                    </a>{' '}
+                    o{' '}
+                    <a
+                        href={SITE_CONFIG.MESSENGER_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackContact('Messenger', 'FAQ Medios de Pago')}
+                        className="text-brand-accent-gold hover:underline underline-offset-4 font-medium"
+                    >
+                        Messenger
+                    </a>{' '}
+                    y coordinamos tu cupo de inmediato.
+                </p>
             )
         },
         {
@@ -63,19 +92,7 @@ const FAQ = () => {
             question: '¿Cómo se entrega el material y cómo se revisan los ensayos?',
             answer: (
                 <p>
-                    Las guías de trabajo y el material exclusivo PAES 2027 se entregan clase a clase directamente a través del grupo de WhatsApp del curso (con opción de respaldo en carpeta digital), para que todo sea rápido y accesible. Además, los ensayos se rinden en mi <strong className="text-white font-semibold">aplicación propia de ensayos</strong>, donde al terminar cada estudiante recibe su revisión automática al instante y ve con exactitud en qué preguntas y en qué habilidades se equivocó.
-                </p>
-            )
-        },
-        {
-            question: '¿Cuáles son los medios de pago disponibles?',
-            answer: (
-                <p>
-                    Puedes matricularte directamente a través de <strong className="text-white font-semibold">Flow</strong> con tarjeta de crédito (en las cuotas que más te acomoden) o débito. Si prefieres puedes pagar mediante <strong className="text-white font-semibold">transferencia bancaria directa</strong>, solo escríbeme por{' '}
-                    <a href="#redes" className="text-brand-accent-gold hover:underline underline-offset-4">
-                        Instagram o mis redes sociales
-                    </a>{' '}
-                    y coordinamos tu cupo de inmediato.
+                    Las guías de trabajo y el material exclusivo PAES 2027 se entregan clase a clase directamente a través del canal privado del curso (con respaldo en carpeta digital), para que todo sea rápido y accesible. Además, los ensayos se revisan en mi <strong className="text-white font-semibold">aplicación propia de ensayos</strong>: al terminar, traspasas tus respuestas y obtienes al instante tu puntaje, tus preguntas buenas y malas, y el desglose exacto por habilidad para atacar tus debilidades.
                 </p>
             )
         }
@@ -85,14 +102,14 @@ const FAQ = () => {
         <section
             id="faq"
             aria-labelledby="faq-heading"
-            className="faq-accordion relative py-28 bg-brand-dark border-t border-white/5"
+            className="faq-accordion relative py-20 md:py-28 bg-brand-dark border-t border-white/5"
         >
-            <div className="max-w-4xl mx-auto px-6">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="text-center mb-14"
+                    className="text-center mb-12 md:mb-14"
                 >
                     <h2
                         id="faq-heading"

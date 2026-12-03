@@ -1,164 +1,102 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, Award, Users, Video } from 'lucide-react';
+import LiteYouTubeEmbed from './LiteYouTubeEmbed';
 
 const Hero = () => {
-    const [isPlaying, setIsPlaying] = useState(false);
-    return (
-        <section className="relative min-h-screen flex flex-col pt-40 pb-20 overflow-hidden">
+    const trustHighlights = [
+        {
+            icon: Award,
+            text: 'Estudiantes sobre 900+ puntos'
+        },
+        {
+            icon: Users,
+            text: 'Máx. 10 alumnos por grupo'
+        },
+        {
+            icon: Video,
+            text: '100% en vivo + grabaciones'
+        }
+    ];
 
+    return (
+        <section
+            id="inicio"
+            className="relative pt-24 sm:pt-28 md:pt-36 pb-14 md:pb-24 overflow-hidden bg-brand-dark"
+        >
             {/* Dynamic Background */}
-            <div className="absolute inset-0 bg-brand-dark">
-                <div className="absolute inset-0 bg-gradient-to-b from-brand-midnight/50 to-brand-dark z-0"></div>
-                <div className="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-brand-neon/5 rounded-full blur-[120px] mix-blend-screen"></div>
-                <div className="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[100px] mix-blend-screen"></div>
-                <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03]"></div>
+            <div className="absolute inset-0 pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-to-b from-brand-midnight/50 to-brand-dark" />
+                <div className="absolute top-[-20%] right-[-10%] w-[640px] h-[640px] bg-brand-accent-gold/5 rounded-full blur-[120px] mix-blend-screen" />
+                <div className="absolute bottom-[-20%] left-[-10%] w-[520px] h-[520px] bg-blue-900/10 rounded-full blur-[100px] mix-blend-screen" />
+                <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03]" />
             </div>
 
-            <div className="max-w-7xl mx-auto px-6 w-full relative z-10 flex flex-col gap-12">
-
-                {/* Top: Centered Title */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-center max-w-5xl mx-auto"
-                >
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-neon/20 bg-brand-neon/5 mb-6">
-                        <span className="w-2 h-2 rounded-full bg-brand-neon animate-pulse"></span>
-                        <span className="text-brand-neon text-xs font-bold uppercase tracking-widest">Admisión 2027 Abierta</span>
-                    </div>
-
-                    <h1 className="font-serif font-black text-4xl md:text-6xl lg:text-7xl leading-[1.1] text-white tracking-tight mb-2">
-                        Perfecciona tu nivel para la PAES de Competencia Lectora con mi método y alcanza el puntaje que mereces.
-                    </h1>
-                </motion.div>
-
-                {/* Bottom: 2 Columns Layout */}
-                <div className="grid lg:grid-cols-10 gap-12 lg:gap-16 items-center">
-
-                    {/* Left: Subtitle & Buttons */}
-                    <div className="lg:col-span-4 space-y-8 flex flex-col justify-center h-full">
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                        >
-                            <p className="text-gray-400 text-lg md:text-xl font-light leading-relaxed border-l-2 border-brand-red/50 pl-6 mb-8">
-                                Preparación estratégica con el Profe Karlos (U. de Chile). Clases <span className="text-white font-medium">100% online en vivo y todas quedan grabadas</span>, con <span className="text-white font-medium">máximo 10 alumnos por grupo</span> para un feedback personalizado que el sistema masivo es incapaz de darte.
-                            </p>
-
-                            <div className="flex flex-col sm:flex-row gap-5">
-                                <motion.a
-                                    href="#programas"
-                                    onClick={() => {
-                                        if (typeof window !== 'undefined') {
-                                            if (typeof window.fbq === 'function') {
-                                                window.fbq('track', 'Lead');
-                                            }
-                                            if (window.ttq && typeof window.ttq.track === 'function') {
-                                                window.ttq.track('ClickButton', { content_name: 'Postular a un cupo' });
-                                            }
-                                        }
-                                    }}
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="group relative px-8 py-4 bg-brand-accent-gold text-brand-dark font-bold rounded-xl overflow-hidden hover:scale-105 transition-transform duration-300"
-                                >
-                                    <span className="relative">POSTULAR A UN CUPO</span>
-                                    <ArrowRight className="w-5 h-5 relative group-hover:translate-x-1 transition-transform" />
-                                </motion.a>
-
-                                <a
-                                    href="#metodologia"
-                                    className="px-8 py-4 rounded-xl text-white border border-white/10 hover:bg-white/5 transition-colors font-medium backdrop-blur-sm flex items-center justify-center"
-                                >
-                                    Conocer Metodología
-                                </a>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                            className="flex items-center gap-4 text-sm text-gray-500 font-mono"
-                        >
-                            <div className="flex -space-x-3">
-                                {[1, 2, 3, 4].map(i => (
-                                    <div key={i} className="w-8 h-8 rounded-full bg-gray-800 border border-brand-dark flex items-center justify-center text-[10px] text-gray-400">
-                                        User
-                                    </div>
-                                ))}
-                            </div>
-                            <p>Máximo <span className="text-brand-neon">10 alumnos por grupo</span>.</p>
-                        </motion.div>
-                    </div>
-
-                    {/* Right: Video Container */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                        className="lg:col-span-6 relative"
-                    >
-                        <div className="absolute -inset-4 bg-gradient-to-tr from-brand-neon/10 to-brand-red/10 rounded-[2.5rem] blur-3xl opacity-30"></div>
-
-                        <div className="relative aspect-video bg-black rounded-[2rem] overflow-hidden border border-white/10 group shadow-2xl">
-                            {!isPlaying ? (
-                                <div
-                                    className="relative w-full h-full cursor-pointer group/video"
-                                    onClick={() => setIsPlaying(true)}
-                                >
-                                    {/* Thumbnail Facade */}
-                                    <img
-                                        src="https://img.youtube.com/vi/5l4O5tQz0W0/maxresdefault.jpg"
-                                        alt="Profe Karlos - Preparación PAES"
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover/video:scale-105"
-                                    />
-
-                                    {/* Glass Overlay */}
-                                    <div className="absolute inset-0 bg-brand-dark/30 group-hover/video:bg-brand-dark/10 transition-colors duration-300"></div>
-
-                                    {/* Play Button - High End Design */}
-                                    <div className="absolute inset-0 flex items-center justify-center">
-                                        <motion.div
-                                            initial={{ scale: 0.9, opacity: 0 }}
-                                            animate={{ scale: 1, opacity: 1 }}
-                                            whileHover={{ scale: 1.15 }}
-                                            whileTap={{ scale: 0.95 }}
-                                            className="w-20 h-20 md:w-28 md:h-28 bg-brand-neon text-brand-dark rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(0,255,255,0.4)] group-hover/video:shadow-[0_0_60px_rgba(0,255,255,0.6)] mix-blend-screen transition-all duration-500"
-                                        >
-                                            <svg viewBox="0 0 24 24" fill="currentColor" className="w-10 h-10 md:w-14 md:h-14 ml-1">
-                                                <path d="M8 5v14l11-7z" />
-                                            </svg>
-                                        </motion.div>
-                                    </div>
-
-                                    {/* Pulse Effect */}
-                                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                        <div className="w-20 h-20 md:w-28 md:h-28 rounded-full border-4 border-brand-neon/30 animate-ping"></div>
-                                    </div>
-                                </div>
-                            ) : (
-                                /* YouTube Embed - Loaded On Demand */
-                                <iframe
-                                    src="https://www.youtube.com/embed/5l4O5tQz0W0?autoplay=1&controls=1&rel=0&modestbranding=1&playsinline=1"
-                                    title="Preparación PAES Profe Karlos"
-                                    className="w-full h-full border-none"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    allowFullScreen
-                                ></iframe>
-                            )}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full relative z-10">
+                <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    {/* Left / Above-the-Fold Mobile Stack — No opacity:0 delay for instant LCP */}
+                    <div className="lg:col-span-7 flex flex-col items-start">
+                        {/* Top Badge */}
+                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-accent-gold/30 bg-brand-accent-gold/10 mb-5">
+                            <span className="w-2 h-2 rounded-full bg-brand-accent-gold animate-pulse shrink-0" />
+                            <span className="text-brand-accent-gold text-[11px] sm:text-xs font-bold uppercase tracking-wider leading-tight">
+                                PREVENTA 2027 · MÁXIMO 10 ALUMNOS POR GRUPO
+                            </span>
                         </div>
-                    </motion.div>
 
+                        {/* H1 */}
+                        <h1 className="font-serif font-black text-[1.85rem] sm:text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.12] text-white tracking-tight mb-5">
+                            Alcanza tu máximo puntaje con una metodología probada con estudiantes que llegaron a los{' '}
+                            <span className="text-brand-accent-gold">900+ puntos</span> en la PAES.
+                        </h1>
+
+                        {/* Subtitle */}
+                        <p className="text-gray-300 text-base sm:text-lg md:text-xl font-light leading-relaxed border-l-2 border-brand-accent-gold/60 pl-4 sm:pl-5 mb-6 max-w-2xl">
+                            Clases 100% online en vivo (y grabadas) con el Profe Karlos. Grupos reducidos, feedback real y app de ensayos para analizar tus debilidades.
+                        </p>
+
+                        {/* Single Primary CTA */}
+                        <div className="w-full sm:w-auto mb-3">
+                            <a
+                                href="#planes"
+                                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-brand-accent-gold hover:bg-yellow-300 text-brand-dark font-extrabold text-sm sm:text-base tracking-wide rounded-xl shadow-[0_0_30px_rgba(255,215,0,0.25)] transition-all duration-200"
+                            >
+                                <span>VER PLANES Y PREVENTA 2027</span>
+                                <ArrowRight className="w-5 h-5 shrink-0 group-hover:translate-x-1 transition-transform" />
+                            </a>
+                        </div>
+
+                        {/* Micro-copy below CTA */}
+                        <p className="text-xs sm:text-sm text-gray-400 font-light mb-6">
+                            Precios congelados hasta el 31 de dic · Pago seguro vía Flow o transferencia
+                        </p>
+
+                        {/* Compact 3-Column Credibility Bar */}
+                        <div className="w-full grid grid-cols-3 gap-2 sm:gap-3 pt-4 border-t border-white/10">
+                            {trustHighlights.map((item, idx) => (
+                                <div
+                                    key={idx}
+                                    className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5 rounded-xl bg-white/[0.03] border border-white/10 p-2.5 sm:p-3"
+                                >
+                                    <item.icon className="w-4 h-4 text-brand-accent-gold shrink-0 sm:mt-0.5" />
+                                    <span className="text-[11px] sm:text-xs md:text-sm text-gray-200 font-medium leading-snug">
+                                        {item.text}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Right: Lightweight YouTube Facade (zero video hosted on Vercel) */}
+                    <div className="lg:col-span-5 relative">
+                        <div className="absolute -inset-3 bg-gradient-to-tr from-brand-accent-gold/10 to-brand-red/10 rounded-[2rem] blur-2xl opacity-40 pointer-events-none" />
+                        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-black">
+                            <LiteYouTubeEmbed
+                                videoId="5l4O5tQz0W0"
+                                title="Preparación PAES Competencia Lectora — Profe Karlos"
+                            />
+                        </div>
+                    </div>
                 </div>
-
             </div>
         </section>
     );

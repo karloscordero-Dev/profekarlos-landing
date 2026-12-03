@@ -4,14 +4,16 @@ import Hero from './components/Hero';
 import LaRealidad from './components/LaRealidad';
 import Solution from './components/Solution';
 import Testimonials from './components/Testimonials';
-import YouTubeMethod from './components/YouTubeMethod';
+import HowItWorks from './components/HowItWorks';
 import Programs from './components/Programs';
+import YouTubeMethod from './components/YouTubeMethod';
 import FAQ from './components/FAQ';
-import Social from './components/Social';
+import Footer from './components/Footer';
+import MobileStickyBar from './components/MobileStickyBar';
 
 function App() {
     return (
-        <div className="bg-brand-dark min-h-screen font-sans selection:bg-brand-neon selection:text-brand-dark overflow-x-hidden">
+        <div className="bg-brand-dark min-h-screen font-sans selection:bg-brand-accent-gold selection:text-brand-dark overflow-x-hidden">
             <Navbar />
 
             <main>
@@ -19,12 +21,14 @@ function App() {
                 <LaRealidad />
                 <Solution />
                 <Testimonials />
-                <YouTubeMethod />
+                <HowItWorks />
                 <Programs />
+                <YouTubeMethod />
                 <FAQ />
-                <Social />
             </main>
 
+            <Footer />
+            <MobileStickyBar />
         </div>
     );
 }
