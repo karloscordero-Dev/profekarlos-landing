@@ -1,6 +1,7 @@
 // Configuración centralizada de enlaces, pagos y tracking de ProfeKarlos
 export const SITE_CONFIG = {
-    // Canales de contacto directo (SIN WhatsApp)
+    // Canales de contacto directo (WhatsApp Business principal + IG DM y Messenger)
+    WHATSAPP_NUMBER: '56961661834',
     INSTAGRAM_DM_URL: 'https://ig.me/m/profekarlos86',
     MESSENGER_URL: 'https://m.me/61579043777678',
 
@@ -19,6 +20,12 @@ export const SITE_CONFIG = {
     // Opcional: enlace real a la app de ensayos si deseas mostrar "Acceso Alumnos" secundario
     STUDENT_APP_URL: ''
 };
+
+export function getWhatsAppUrl(
+    message = 'Hola Profe Karlos, tengo una consulta sobre los programas PAES 2027.'
+) {
+    return `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 export function trackInitiateCheckout(planTitle, value) {
     if (typeof window === 'undefined') return;

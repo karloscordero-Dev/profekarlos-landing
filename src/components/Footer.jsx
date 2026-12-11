@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, Instagram, MessageCircle, Youtube, Mail } from 'lucide-react';
 import logo from '../assets/logo.webp';
-import { SITE_CONFIG, trackContact } from '../config/siteConfig';
+import { SITE_CONFIG, getWhatsAppUrl, trackContact } from '../config/siteConfig';
 
 const Footer = () => {
     return (
@@ -14,7 +14,7 @@ const Footer = () => {
                             Preventa 2027 · Cupos Limitados
                         </span>
                         <h2 className="font-serif font-black text-3xl sm:text-4xl md:text-5xl text-white mb-5 leading-tight max-w-3xl mx-auto">
-                            Asegura tu precio de preventa 2027 antes del 31 de diciembre
+                            Asegura valores de preventa 2027 antes del 31 de diciembre
                         </h2>
                         <p className="text-gray-300 text-base sm:text-lg font-light max-w-2xl mx-auto mb-8 leading-relaxed">
                             Máximo 10 alumnos por grupo, clases 100% online en vivo y grabadas, y diagnóstico real por habilidad en cada ensayo.
@@ -29,28 +29,16 @@ const Footer = () => {
                                 <ArrowRight className="w-5 h-5" />
                             </a>
 
-                            <div className="flex items-center justify-center gap-3 w-full sm:w-auto">
-                                <a
-                                    href={SITE_CONFIG.INSTAGRAM_DM_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => trackContact('Instagram DM', 'Banner Cierre Final')}
-                                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition-colors"
-                                >
-                                    <Instagram className="w-4 h-4 text-brand-accent-gold" />
-                                    <span>Instagram</span>
-                                </a>
-                                <a
-                                    href={SITE_CONFIG.MESSENGER_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => trackContact('Messenger', 'Banner Cierre Final')}
-                                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition-colors"
-                                >
-                                    <MessageCircle className="w-4 h-4 text-brand-accent-gold" />
-                                    <span>Messenger</span>
-                                </a>
-                            </div>
+                            <a
+                                href={getWhatsAppUrl('Hola Profe Karlos, quiero consultar sobre los valores de preventa 2027.')}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => trackContact('WhatsApp', 'Banner Cierre Final')}
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-base transition-colors"
+                            >
+                                <MessageCircle className="w-5 h-5 text-emerald-400" />
+                                <span>Escribir por WhatsApp</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -117,7 +105,17 @@ const Footer = () => {
                             <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">
                                 Contacto y Redes
                             </h3>
-                            <div className="flex flex-wrap gap-3 mb-4">
+                            <div className="flex flex-wrap gap-2.5 mb-4">
+                                <a
+                                    href={getWhatsAppUrl('Hola Profe Karlos, tengo una consulta sobre los programas PAES 2027.')}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => trackContact('WhatsApp', 'Footer')}
+                                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-xs sm:text-sm text-emerald-300 font-semibold transition-colors"
+                                >
+                                    <MessageCircle className="w-4 h-4 text-emerald-400" />
+                                    <span>WhatsApp</span>
+                                </a>
                                 <a
                                     href={SITE_CONFIG.INSTAGRAM_DM_URL}
                                     target="_blank"

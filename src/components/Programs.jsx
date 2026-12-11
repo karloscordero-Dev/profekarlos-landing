@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Instagram, MessageCircle } from 'lucide-react';
-import { SITE_CONFIG, trackInitiateCheckout, trackContact } from '../config/siteConfig';
+import { ShieldCheck, MessageCircle } from 'lucide-react';
+import { SITE_CONFIG, getWhatsAppUrl, trackInitiateCheckout, trackContact } from '../config/siteConfig';
 
 const Programs = () => {
     const plans = [
@@ -176,29 +176,6 @@ const Programs = () => {
                                 <p className="text-[11px] text-gray-500 mt-3.5 tracking-widest uppercase font-medium">
                                     PAGO PROCESADO POR FLOW
                                 </p>
-
-                                <p className="mt-4 text-xs sm:text-sm text-gray-400 leading-relaxed">
-                                    ¿Dudas con horarios? Escríbeme por{' '}
-                                    <a
-                                        href={SITE_CONFIG.INSTAGRAM_DM_URL}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        onClick={() => trackContact('Instagram DM', `Tarjeta ${plan.title}`)}
-                                        className="text-brand-accent-gold hover:text-yellow-300 underline underline-offset-4 font-medium transition-colors"
-                                    >
-                                        Instagram
-                                    </a>{' '}
-                                    o{' '}
-                                    <a
-                                        href={SITE_CONFIG.MESSENGER_URL}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        onClick={() => trackContact('Messenger', `Tarjeta ${plan.title}`)}
-                                        className="text-brand-accent-gold hover:text-yellow-300 underline underline-offset-4 font-medium transition-colors"
-                                    >
-                                        Messenger
-                                    </a>
-                                </p>
                             </div>
                         </motion.div>
                     ))}
@@ -226,26 +203,16 @@ const Programs = () => {
                             </div>
                         </div>
 
-                        <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                        <div className="shrink-0">
                             <a
-                                href={SITE_CONFIG.INSTAGRAM_DM_URL}
+                                href={getWhatsAppUrl('Hola Profe Karlos, soy apoderado y me gustaría consultar sobre los programas PAES 2027.')}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                onClick={() => trackContact('Instagram DM', 'Caja Apoderados')}
-                                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-colors"
+                                onClick={() => trackContact('WhatsApp', 'Caja Apoderados')}
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-sm sm:text-base transition-colors"
                             >
-                                <Instagram className="w-4 h-4 text-brand-accent-gold" />
-                                <span>Escribir por Instagram</span>
-                            </a>
-                            <a
-                                href={SITE_CONFIG.MESSENGER_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => trackContact('Messenger', 'Caja Apoderados')}
-                                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-colors"
-                            >
-                                <MessageCircle className="w-4 h-4 text-brand-accent-gold" />
-                                <span>Escribir por Messenger</span>
+                                <MessageCircle className="w-5 h-5 text-emerald-400" />
+                                <span>Escribir por WhatsApp</span>
                             </a>
                         </div>
                     </div>

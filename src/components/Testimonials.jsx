@@ -1,12 +1,62 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Eye, X, GraduationCap, Award, BookOpen } from 'lucide-react';
+import { Eye, X, GraduationCap, Award, BookOpen, Instagram, Play } from 'lucide-react';
 import testimonios1 from '../assets/Testimonios.webp';
 import testimonios3 from '../assets/Testimonios 3.webp';
+import testimonioVicente from '../assets/testimonio-vicente.webp';
+import testimonioRenata from '../assets/testimonio-renata.webp';
+import testimonioTrini from '../assets/testimonio-trini.webp';
 import profeKarlosPhoto from '../assets/profe-karlos.webp';
 
 // Array escalable: agrega nuevos casos aquí para mostrarlos automáticamente en el grid
 const testimonials = [
+    {
+        id: 'caso-amanda',
+        score: '936 PTS',
+        context: 'Subió de 841 a 936 · Medicina',
+        quote: 'Amanda se propuso una meta muy difícil: estudiar Medicina. Con entrenamiento estratégico subió de 841 a 936 puntos en Competencia Lectora y hoy comienza esa nueva etapa. Escucha su testimonio completo en video.',
+        student: 'Amanda · Testimonio en Video',
+        instagramUrl: 'https://www.instagram.com/p/DbHTFRcAn4v/',
+        instagramLabel: 'Ver video en Instagram',
+        isVideo: true
+    },
+    {
+        id: 'caso-cristobal',
+        score: '936 PTS',
+        context: 'Subió de 650 a 936 (+286 pts)',
+        quote: 'Luego de rendir 3 PAES de lenguaje sin pasar de los 700 puntos, me arriesgué con el profe Carlos y fue la mejor decisión que pude tomar. Gracias a su manera de explicar y las clases en grupos pequeños, logré algo que pensé que jamás lograría: sacar 936 puntos. Si quieres invertir bien tu dinero, es la opción ideal.',
+        student: 'Cristóbal · PAES Competencia Lectora',
+        instagramUrl: 'https://www.instagram.com/p/Da_k5phlXCn/?img_index=1',
+        instagramLabel: 'Ver publicación en Instagram',
+        isVideo: false
+    },
+    {
+        id: 'caso-vicente',
+        score: '914 PTS',
+        context: 'Plan Intensivo · PAES Competencia Lectora',
+        quote: "Las clases están sumamente organizadas y estructuradas, con ejercitación y apoyo en todas las fases. Recomiendo enormemente tomar su intensivo, ya que logré mejorar sustancialmente mi puntaje al mismo tiempo que me convertía en un 'buen lector'. Si comprensión lectora es tu punto débil, dale una oportunidad al Profe y te aseguro que no te decepcionará.",
+        student: 'Vicente Moreira · Plan Intensivo',
+        image: testimonioVicente,
+        imageAlt: 'Captura original del testimonio de Vicente Moreira (914 puntos) sobre el Plan Intensivo'
+    },
+    {
+        id: 'caso-renata',
+        score: '936 PTS',
+        context: 'Subió de 794 a 936 (+142 pts)',
+        quote: 'Después de casi cinco meses de preparación, sentí que mejoré mucho mi estrategia al leer y analizar no solo los textos, sino también las preguntas. Todo eso me ayudó a llegar al día de la PAES con una tranquilidad que ni se compara con la del año anterior, pasando de 794 puntos a 936 y cumpliendo mi meta de ingresar a la carrera y universidad que siempre quise.',
+        student: 'Renata Mahnke · Intensivo de Invierno',
+        image: testimonioRenata,
+        imageAlt: 'Captura original del testimonio de Renata Mahnke (subió de 794 a 936 puntos)'
+    },
+    {
+        id: 'caso-trini',
+        score: '871 PTS',
+        context: 'Subió de 750 a 871 (+121 pts)',
+        quote: 'De 750 pasé a 871. Profe, ese puntaje fue lo más feliz que me hizo — yo el año pasado creía que sería imposible siquiera sacar 830. ¡Fue mejor que el puntaje nacional de M1! Lo voy a recomendar 100%.',
+        student: 'Trini · PAES Competencia Lectora',
+        image: testimonioTrini,
+        imageAlt: 'Captura original del testimonio de Trini (subió de 750 a 871 puntos)'
+    },
     {
         id: 'caso-963',
         score: '963 PTS',
@@ -42,6 +92,25 @@ const testimonials = [
         student: 'Estudiante · Admisión Universitaria',
         image: testimonios1,
         imageAlt: 'Captura original del testimonio de estudiante que subió de 650 a 870 puntos en la PAES'
+    },
+    {
+        id: 'caso-millaray-cony',
+        score: '800+ PTS',
+        context: 'PAES de Invierno · Grupos reducidos',
+        quotes: [
+            {
+                author: 'Millaray',
+                text: 'Gracias a sus clases logré subir varios puntos en la PAES de Invierno. Se preocupa de tus avances de manera personal y su forma de explicar no es monótona.'
+            },
+            {
+                author: 'Cony',
+                text: 'Al ser un grupo reducido sentí mucha más confianza para participar. Nunca me habían enseñado Lenguaje desde las preguntas ni cómo abordar un texto; los textos que al principio encontraba horrorosos comenzaron a hacerse mucho más fáciles.'
+            }
+        ],
+        student: 'Millaray y Cony · Exalumnas PAES',
+        instagramUrl: 'https://www.instagram.com/p/DbFI0KkFRwx/?img_index=1',
+        instagramLabel: 'Ver publicación en Instagram',
+        isVideo: false
     }
 ];
 
@@ -127,35 +196,79 @@ const Testimonials = () => {
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: idx * 0.08 }}
-                            className="rounded-2xl border border-white/10 bg-[#0F0F0F] p-6 sm:p-8 flex flex-col justify-between hover:border-brand-accent-gold/40 transition-colors"
+                            transition={{ duration: 0.5, delay: (idx % 2) * 0.08 }}
+                            className={`rounded-2xl border bg-[#0F0F0F] p-6 sm:p-8 flex flex-col justify-between transition-colors ${
+                                item.isVideo
+                                    ? 'border-brand-accent-gold/40 shadow-[0_0_30px_rgba(255,215,0,0.08)] hover:border-brand-accent-gold/70'
+                                    : 'border-white/10 hover:border-brand-accent-gold/40'
+                            }`}
                         >
                             <div>
-                                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4 pb-4 border-b border-white/10">
+                                <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-white/10">
                                     <span className="font-serif font-black text-3xl sm:text-4xl text-brand-accent-gold tracking-tight">
                                         {item.score}
                                     </span>
-                                    <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 rounded-full">
-                                        {item.context}
-                                    </span>
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        {item.isVideo && (
+                                            <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-brand-dark bg-brand-accent-gold px-2.5 py-1 rounded-full">
+                                                <Play className="w-3 h-3 fill-current" />
+                                                Video Reel
+                                            </span>
+                                        )}
+                                        <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 rounded-full">
+                                            {item.context}
+                                        </span>
+                                    </div>
                                 </div>
-                                <blockquote className="text-gray-200 text-sm sm:text-base font-light leading-relaxed mb-6">
-                                    &ldquo;{item.quote}&rdquo;
-                                </blockquote>
+
+                                {item.quotes ? (
+                                    <div className="space-y-4 mb-6">
+                                        {item.quotes.map((q) => (
+                                            <blockquote
+                                                key={q.author}
+                                                className="text-gray-200 text-sm sm:text-base font-light leading-relaxed"
+                                            >
+                                                <span className="text-brand-accent-gold font-semibold">{q.author}:</span>{' '}
+                                                &ldquo;{q.text}&rdquo;
+                                            </blockquote>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <blockquote className="text-gray-200 text-sm sm:text-base font-light leading-relaxed mb-6">
+                                        {item.isVideo ? item.quote : <>&ldquo;{item.quote}&rdquo;</>}
+                                    </blockquote>
+                                )}
                             </div>
 
-                            <div className="flex items-center justify-between gap-4 pt-3 border-t border-white/5">
+                            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/5">
                                 <span className="text-xs sm:text-sm text-gray-400 font-medium">
                                     {item.student}
                                 </span>
-                                <button
-                                    type="button"
-                                    onClick={() => openCapture(item)}
-                                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-brand-accent-gold hover:text-yellow-300 font-medium transition-colors underline decoration-brand-accent-gold/30 hover:decoration-yellow-300 underline-offset-4"
-                                >
-                                    <Eye className="w-4 h-4 shrink-0" />
-                                    <span>Ver captura original</span>
-                                </button>
+
+                                {item.instagramUrl ? (
+                                    <a
+                                        href={item.instagramUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-brand-accent-gold hover:text-yellow-300 font-medium transition-colors underline decoration-brand-accent-gold/30 hover:decoration-yellow-300 underline-offset-4"
+                                    >
+                                        {item.isVideo ? (
+                                            <Play className="w-4 h-4 shrink-0 fill-current" />
+                                        ) : (
+                                            <Instagram className="w-4 h-4 shrink-0" />
+                                        )}
+                                        <span>{item.instagramLabel}</span>
+                                    </a>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        onClick={() => openCapture(item)}
+                                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-brand-accent-gold hover:text-yellow-300 font-medium transition-colors underline decoration-brand-accent-gold/30 hover:decoration-yellow-300 underline-offset-4"
+                                    >
+                                        <Eye className="w-4 h-4 shrink-0" />
+                                        <span>Ver captura original</span>
+                                    </button>
+                                )}
                             </div>
                         </motion.article>
                     ))}

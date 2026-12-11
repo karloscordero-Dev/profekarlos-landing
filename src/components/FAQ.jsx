@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { SITE_CONFIG, trackContact } from '../config/siteConfig';
+import { getWhatsAppUrl, trackContact } from '../config/siteConfig';
 
 const FAQ = () => {
     const items = [
@@ -38,23 +38,13 @@ const FAQ = () => {
                 <p>
                     Puedes matricularte directamente a través de <strong className="text-white font-semibold">Flow</strong> con tarjeta de crédito (en las cuotas que más te acomoden) o débito. Si prefieres puedes pagar mediante <strong className="text-white font-semibold">transferencia bancaria directa</strong>, solo escríbeme por{' '}
                     <a
-                        href={SITE_CONFIG.INSTAGRAM_DM_URL}
+                        href={getWhatsAppUrl('Hola Profe Karlos, me gustaría coordinar el pago por transferencia bancaria para los programas PAES 2027.')}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() => trackContact('Instagram DM', 'FAQ Medios de Pago')}
-                        className="text-brand-accent-gold hover:underline underline-offset-4 font-medium"
+                        onClick={() => trackContact('WhatsApp', 'FAQ Medios de Pago')}
+                        className="text-emerald-400 hover:underline underline-offset-4 font-semibold"
                     >
-                        Instagram
-                    </a>{' '}
-                    o{' '}
-                    <a
-                        href={SITE_CONFIG.MESSENGER_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => trackContact('Messenger', 'FAQ Medios de Pago')}
-                        className="text-brand-accent-gold hover:underline underline-offset-4 font-medium"
-                    >
-                        Messenger
+                        WhatsApp
                     </a>{' '}
                     y coordinamos tu cupo de inmediato.
                 </p>

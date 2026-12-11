@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Instagram, MessageCircle, ArrowLeft, CalendarCheck, BookOpen } from 'lucide-react';
+import { CheckCircle2, MessageCircle, ArrowLeft, CalendarCheck, BookOpen } from 'lucide-react';
 import logo from '../assets/logo.webp';
-import { SITE_CONFIG, trackContact, trackPurchase } from '../config/siteConfig';
+import { getWhatsAppUrl, trackContact, trackPurchase } from '../config/siteConfig';
 
 const PLAN_DETAILS = {
     intensivo: {
@@ -102,7 +102,7 @@ const Gracias = () => {
                             <CalendarCheck className="w-5 h-5 text-brand-accent-gold shrink-0 mt-0.5" />
                             <div className="text-sm text-gray-300 font-light leading-relaxed">
                                 <strong className="text-white font-semibold">1. Confirma tu horario:</strong>{' '}
-                                Escríbeme ahora por Instagram DM o Messenger con tu nombre y comprobante de Flow para asignarte a tu grupo{' '}
+                                Escríbeme ahora por WhatsApp con tu nombre y comprobante de Flow para asignarte a tu grupo{' '}
                                 {activePlan ? `(${activePlan.schedules})` : '(máximo 10 estudiantes por grupo)'}.
                             </div>
                         </div>
@@ -121,27 +121,21 @@ const Gracias = () => {
                         </div>
                     </div>
 
-                    {/* Direct Contact Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-3.5">
+                    {/* Direct Contact Button */}
+                    <div>
                         <a
-                            href={SITE_CONFIG.INSTAGRAM_DM_URL}
+                            href={getWhatsAppUrl(
+                                activePlan
+                                    ? `Hola Profe Karlos, ya realicé mi matrícula por Flow en el ${activePlan.title} y quiero confirmar mi horario.`
+                                    : 'Hola Profe Karlos, ya realicé mi matrícula por Flow y quiero confirmar mi horario.'
+                            )}
                             target="_blank"
                             rel="noopener noreferrer"
-                            onClick={() => trackContact('Instagram DM', 'Página Gracias')}
-                            className="flex-1 inline-flex items-center justify-center gap-2 py-4 px-5 rounded-xl bg-brand-accent-gold hover:bg-yellow-300 text-brand-dark font-extrabold text-sm sm:text-base transition-colors shadow-[0_0_25px_rgba(255,215,0,0.2)]"
+                            onClick={() => trackContact('WhatsApp', 'Página Gracias')}
+                            className="w-full inline-flex items-center justify-center gap-2 py-4 px-5 rounded-xl bg-brand-accent-gold hover:bg-yellow-300 text-brand-dark font-extrabold text-sm sm:text-base transition-colors shadow-[0_0_25px_rgba(255,215,0,0.2)]"
                         >
-                            <Instagram className="w-5 h-5" />
-                            <span>Confirmar por Instagram</span>
-                        </a>
-                        <a
-                            href={SITE_CONFIG.MESSENGER_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => trackContact('Messenger', 'Página Gracias')}
-                            className="flex-1 inline-flex items-center justify-center gap-2 py-4 px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm sm:text-base transition-colors"
-                        >
-                            <MessageCircle className="w-5 h-5 text-brand-accent-gold" />
-                            <span>Confirmar por Messenger</span>
+                            <MessageCircle className="w-5 h-5" />
+                            <span>Confirmar horario por WhatsApp</span>
                         </a>
                     </div>
                 </div>

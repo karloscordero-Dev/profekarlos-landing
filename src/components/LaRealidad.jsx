@@ -35,7 +35,7 @@ const LaRealidad = () => {
                         La Realidad de la PAES
                     </span>
                     <h2 className="font-serif font-black text-3xl sm:text-4xl md:text-5xl text-white mb-5 leading-tight">
-                        Por qué estudiar &lsquo;como siempre&rsquo; ya no alcanza para la PAES actual
+                        Porque estudiar &lsquo;como siempre&rsquo; ya no alcanza para la PAES actual
                     </h2>
                     <p className="text-gray-400 text-base sm:text-lg font-light leading-relaxed max-w-3xl mx-auto">
                         La prueba subió el nivel de sus preguntas. Entender la lectura es apenas el primer paso; el verdadero puntaje se define al descartar alternativas casi idénticas.

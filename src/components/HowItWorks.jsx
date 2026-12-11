@@ -6,7 +6,7 @@ const HowItWorks = () => {
         {
             number: '01',
             title: 'Eliges tu plan y coordinamos horario',
-            desc: 'Revisas el Plan Intensivo o Anual y me escribes por Instagram o Messenger para confirmar el horario que mejor te calza según tu colegio o rutina (o pasas directo a matricular si ya lo tienes definido).'
+            desc: 'Revisas el Plan Intensivo o Anual y me escribes por WhatsApp para confirmar el horario que mejor te calza según tu colegio o rutina (o pasas directo a matricular si ya lo tienes definido).'
         },
         {
             number: '02',
