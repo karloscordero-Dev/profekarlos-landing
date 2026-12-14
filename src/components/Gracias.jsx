@@ -13,7 +13,7 @@ const PLAN_DETAILS = {
     },
     anual: {
         title: 'Plan Anual Personalizado 2027',
-        value: 449000,
+        value: 379000,
         period: 'Abril – Noviembre · Rumbo a PAES Regular',
         schedules: 'Anual Grupo 1 (Lunes 18:00 hrs) o Anual Grupo 2 (Miércoles 18:00 hrs)',
         durationPhrase: 'durante el año'

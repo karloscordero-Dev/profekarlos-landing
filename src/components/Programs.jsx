@@ -12,7 +12,9 @@ const Programs = () => {
             period: 'MARZO – JUNIO',
             periodDetail: 'Inicio semana del 1 de marzo · Rumbo a PAES de Invierno',
             idealFor: 'Ideal para: Egresados o estudiantes que rinden PAES de Invierno.',
-            normalPrice: null,
+            normalPrice: '$649.000',
+            discountBadge: '48% DE DCTO',
+            promoLabel: 'Precio congelado · Hasta el 31 de diciembre',
             price: '$339.000',
             numericValue: 339000,
             monthlyEquivalent: 'Equivale a $84.750 / mes (4 meses)',
@@ -29,15 +31,17 @@ const Programs = () => {
         },
         {
             id: 'anual',
-            badge: 'MÁS ELEGIDO · AHORRAS $241.000 EN PREVENTA',
+            badge: 'OFERTA NAVIDEÑA · AHORRAS $311.000',
             title: 'Plan Anual Personalizado',
             period: 'ABRIL – NOVIEMBRE',
             periodDetail: '5 de abril al 22 de noviembre · Rumbo a PAES Regular',
             idealFor: 'Ideal para: 3°/4° medio y egresados rumbo a PAES Regular.',
             normalPrice: '$690.000',
-            price: '$449.000',
-            numericValue: 449000,
-            monthlyEquivalent: 'Equivale a $56.125 / mes (8 meses)',
+            discountBadge: '45% DE DCTO',
+            promoLabel: 'Oferta navideña · Hasta el 31 de diciembre',
+            price: '$379.000',
+            numericValue: 379000,
+            monthlyEquivalent: 'Equivale a $47.375 / mes (8 meses)',
             features: [
                 '1 sesión en vivo por semana (70 a 90 min c/u · más de 34 sesiones).',
                 'Clases 100% online y todas quedan grabadas.',
@@ -73,10 +77,11 @@ const Programs = () => {
 
                 {/* Promo & capacity ribbon */}
                 <div className="flex justify-center mb-12">
-                    <div className="inline-flex items-center justify-center text-center px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-sm">
-                        <p className="text-xs sm:text-sm text-gray-300 tracking-wide">
-                            Valores promocionales válidos hasta el 31 de diciembre{' '}
-                            <span className="text-brand-accent-gold mx-1">·</span>{' '}
+                    <div className="inline-flex items-center justify-center text-center px-6 py-3 rounded-2xl sm:rounded-full border border-brand-accent-gold/50 bg-brand-accent-gold/10 backdrop-blur-sm shadow-[0_0_25px_rgba(255,215,0,0.14)]">
+                        <p className="text-sm sm:text-base font-semibold text-white tracking-wide leading-snug">
+                            Valores promocionales válidos hasta el{' '}
+                            <span className="text-brand-accent-gold font-bold">31 de diciembre</span>{' '}
+                            <span className="text-brand-accent-gold mx-1.5">·</span>{' '}
                             Cupos limitados (máx. 10 alumnos por grupo)
                         </p>
                     </div>
@@ -121,15 +126,30 @@ const Programs = () => {
                             </div>
 
                             {/* Pricing Block */}
-                            <div className="text-center pb-7 mb-7 border-b border-white/10 flex flex-col items-center justify-end min-h-[120px]">
+                            <div className="text-center pb-7 mb-7 border-b border-white/10 flex flex-col items-center justify-end min-h-[148px]">
                                 {plan.normalPrice ? (
-                                    <span className="text-lg sm:text-xl font-bold text-gray-400 line-through decoration-brand-red decoration-2 mb-1">
-                                        {plan.normalPrice}
-                                    </span>
+                                    <div className="flex flex-col items-center gap-1.5 mb-2">
+                                        <div className="flex flex-wrap items-center justify-center gap-2">
+                                            <span className="text-lg sm:text-xl font-bold text-gray-400 line-through decoration-brand-red decoration-2">
+                                                {plan.normalPrice}
+                                            </span>
+                                            {plan.discountBadge && (
+                                                <span className="inline-block px-2.5 py-0.5 rounded-full bg-brand-red/20 border border-brand-red/50 text-red-300 text-xs font-extrabold uppercase tracking-wider">
+                                                    {plan.discountBadge}
+                                                </span>
+                                            )}
+                                        </div>
+                                        {plan.promoLabel && (
+                                            <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                                                {plan.promoLabel}
+                                            </span>
+                                        )}
+                                    </div>
                                 ) : (
-                                    <span className="text-lg sm:text-xl font-bold invisible select-none mb-1" aria-hidden="true">
-                                        $000.000
-                                    </span>
+                                    <div className="invisible select-none mb-2 flex flex-col items-center gap-1.5" aria-hidden="true">
+                                        <span className="text-lg sm:text-xl font-bold">$000.000</span>
+                                        <span className="text-xs font-bold uppercase">Placeholder</span>
+                                    </div>
                                 )}
 
                                 <span

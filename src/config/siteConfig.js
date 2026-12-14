@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
 
     // Enlaces de pago Flow (Admisión 2027)
     FLOW_INTENSIVO_URL: 'https://www.flow.cl/btn.php?token=r98cdbc3e02e7319ea5f4ffa0450d9dc32103132',
-    FLOW_ANUAL_URL: 'https://www.flow.cl/btn.php?token=u639ea6d98790f6c8cf75675f8b9acc05fa7be16',
+    FLOW_ANUAL_URL: 'https://www.flow.cl/btn.php?token=hbce947e33db9e557036371227bef50f607026d5',
 
     // Opcional: completa tu correo si deseas mostrarlo en el footer
     CONTACT_EMAIL: '',
