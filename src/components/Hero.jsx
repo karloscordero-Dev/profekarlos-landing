@@ -32,6 +32,33 @@ const Hero = () => {
             </div>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full relative z-10">
+                {/* Mobile quick stage selector */}
+                <nav
+                    aria-label="Selector rápido por etapa escolar"
+                    className="md:hidden mb-5 flex items-center justify-between gap-1.5 p-1.5 rounded-2xl bg-white/[0.04] border border-white/10"
+                >
+                    <a
+                        href="#medios-1-2"
+                        className="flex-1 text-center py-2 px-2 rounded-xl text-[11px] font-bold text-gray-200 hover:bg-brand-accent-gold/15 hover:text-brand-accent-gold transition-colors whitespace-nowrap"
+                    >
+                        1º–2º Medio
+                    </a>
+                    <span className="text-white/20 text-xs" aria-hidden="true">·</span>
+                    <a
+                        href="#plan-anual"
+                        className="flex-1 text-center py-2 px-2 rounded-xl text-[11px] font-bold text-gray-200 hover:bg-brand-accent-gold/15 hover:text-brand-accent-gold transition-colors whitespace-nowrap"
+                    >
+                        3º–4º Medio
+                    </a>
+                    <span className="text-white/20 text-xs" aria-hidden="true">·</span>
+                    <a
+                        href="#plan-intensivo"
+                        className="flex-1 text-center py-2 px-2 rounded-xl text-[11px] font-bold text-gray-200 hover:bg-brand-accent-gold/15 hover:text-brand-accent-gold transition-colors whitespace-nowrap"
+                    >
+                        Egresados
+                    </a>
+                </nav>
+
                 <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                     {/* Left / Above-the-Fold Mobile Stack — No opacity:0 delay for instant LCP */}
                     <div className="lg:col-span-7 flex flex-col items-start">

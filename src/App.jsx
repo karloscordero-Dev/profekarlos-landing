@@ -7,6 +7,7 @@ import Testimonials from './components/Testimonials';
 import HowItWorks from './components/HowItWorks';
 import Programs from './components/Programs';
 import YouTubeMethod from './components/YouTubeMethod';
+import BasesLectoras from './components/BasesLectoras';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
@@ -32,6 +33,7 @@ function App({ pathname }) {
                 <HowItWorks />
                 <Programs />
                 <YouTubeMethod />
+                <BasesLectoras />
                 <FAQ />
             </main>
 

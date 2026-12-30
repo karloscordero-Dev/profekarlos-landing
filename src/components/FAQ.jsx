@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { getWhatsAppUrl, trackContact } from '../config/siteConfig';
 
 const FAQ = () => {
-    const items = [
+    const paesItems = [
         {
             question: '¿Cómo son las clases, cuánto duran y cuáles son los horarios disponibles?',
             answer: (
@@ -22,11 +22,11 @@ const FAQ = () => {
                         </li>
                         <li className="flex items-start gap-3">
                             <span className="text-brand-accent-gold shrink-0">—</span>
-                            <span><strong className="text-white font-semibold">Anual Grupo 1:</strong> Lunes a las 18:00 hrs.</span>
+                            <span><strong className="text-white font-semibold">Plan Anual:</strong> Lunes a las 18:00 hrs.</span>
                         </li>
                         <li className="flex items-start gap-3">
                             <span className="text-brand-accent-gold shrink-0">—</span>
-                            <span><strong className="text-white font-semibold">Anual Grupo 2:</strong> Miércoles a las 18:00 hrs.</span>
+                            <span><strong className="text-white font-semibold">Bases Lectoras · 1º y 2º Medio:</strong> Miércoles a las 18:00 hrs.</span>
                         </li>
                     </ul>
                 </>
@@ -74,7 +74,7 @@ const FAQ = () => {
             question: '¿Cuántos estudiantes hay por grupo y por qué es realmente personalizado?',
             answer: (
                 <p>
-                    Cada grupo tiene un máximo estricto de <strong className="text-white font-semibold">10 alumnos</strong>. Ningún preuniversitario online tradicional trabaja con grupos tan reducidos. Esto me permite conocer a fondo a cada estudiante, identificar exactamente dónde están sus errores, acompañar su evolución clase a clase y trabajar paso a paso sus debilidades reales.
+                    Cada grupo PAES tiene un máximo estricto de <strong className="text-white font-semibold">10 alumnos</strong>. Ningún preuniversitario online tradicional trabaja con grupos tan reducidos. Esto me permite conocer a fondo a cada estudiante, identificar exactamente dónde están sus errores, acompañar su evolución clase a clase y trabajar paso a paso sus debilidades reales.
                 </p>
             )
         },
@@ -87,6 +87,51 @@ const FAQ = () => {
             )
         }
     ];
+
+    const mediosItems = [
+        {
+            question: '¿Qué pasa si mi hijo/a falta a una clase o tiene pruebas en el colegio?',
+            answer: (
+                <p>
+                    No pierde nada: <strong className="text-white font-semibold">todas las clases quedan grabadas</strong> para que pueda verlas a su ritmo, ponerse al día si faltó o repasar antes de una evaluación en el colegio.
+                </p>
+            )
+        },
+        {
+            question: '¿El curso de 1º y 2º medio sirve para estudiantes de cualquier colegio?',
+            answer: (
+                <p>
+                    Sí. Trabajamos las habilidades transversales que exige el currículum nacional y la futura PAES: <strong className="text-white font-semibold">comprensión profunda, inferencia, síntesis y análisis crítico</strong> sobre textos expositivos (divulgación científica, periodístico) y argumentativos (columnas de opinión, crítica cultural). Esas herramientas fortalecen Lenguaje y también ayudan a leer mejor en Historia, Ciencias y Matemática, sin importar el colegio.
+                </p>
+            )
+        },
+        {
+            question: '¿Este valor cubre todo el año o cómo funciona el segundo semestre?',
+            answer: (
+                <p>
+                    El valor de <strong className="text-white font-semibold">$309.000</strong> corresponde al <strong className="text-white font-semibold">Semestre 1 (marzo a junio 2027)</strong>. El segundo semestre se abre aparte con nuevos contenidos y mayor nivel de profundidad, de modo que cada familia decide con total libertad si desea continuar.
+                </p>
+            )
+        }
+    ];
+
+    const renderGroup = (list) => (
+        <div className="space-y-4">
+            {list.map((item, idx) => (
+                <details
+                    key={idx}
+                    className="group rounded-2xl border border-white/10 bg-[#0F0F0F] open:border-brand-accent-gold/40 transition-colors duration-300"
+                >
+                    <summary className="flex items-center gap-4 p-5 sm:p-6 text-left text-base sm:text-lg font-medium text-white hover:text-brand-accent-gold transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-gold/60 rounded-2xl">
+                        <span className="leading-snug">{item.question}</span>
+                    </summary>
+                    <div className="px-5 sm:px-6 pb-6 pt-1 pl-12 sm:pl-14 text-sm sm:text-base text-gray-300 font-light leading-relaxed">
+                        {item.answer}
+                    </div>
+                </details>
+            ))}
+        </div>
+    );
 
     return (
         <section
@@ -109,20 +154,18 @@ const FAQ = () => {
                     </h2>
                 </motion.div>
 
-                <div className="space-y-4">
-                    {items.map((item, idx) => (
-                        <details
-                            key={idx}
-                            className="group rounded-2xl border border-white/10 bg-[#0F0F0F] open:border-brand-accent-gold/40 transition-colors duration-300"
-                        >
-                            <summary className="flex items-center gap-4 p-5 sm:p-6 text-left text-base sm:text-lg font-medium text-white hover:text-brand-accent-gold transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-gold/60 rounded-2xl">
-                                <span className="leading-snug">{item.question}</span>
-                            </summary>
-                            <div className="px-5 sm:px-6 pb-6 pt-1 pl-12 sm:pl-14 text-sm sm:text-base text-gray-300 font-light leading-relaxed">
-                                {item.answer}
-                            </div>
-                        </details>
-                    ))}
+                <div className="mb-10">
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-brand-accent-gold mb-4 pl-1">
+                        Programas PAES 2027
+                    </h3>
+                    {renderGroup(paesItems)}
+                </div>
+
+                <div>
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-4 pl-1">
+                        Bases Lectoras · 1º y 2º Medio
+                    </h3>
+                    {renderGroup(mediosItems)}
                 </div>
             </div>
         </section>

@@ -13,6 +13,8 @@ export const SITE_CONFIG = {
     // Enlaces de pago Flow (Admisión 2027)
     FLOW_INTENSIVO_URL: 'https://www.flow.cl/btn.php?token=r98cdbc3e02e7319ea5f4ffa0450d9dc32103132',
     FLOW_ANUAL_URL: 'https://www.flow.cl/btn.php?token=hbce947e33db9e557036371227bef50f607026d5',
+    // Pega aquí el enlace de Flow para Bases Lectoras 1° y 2° Medio cuando lo crees (mientras esté vacío abre WhatsApp)
+    FLOW_URL_MEDIOS_12: 'https://www.flow.cl/btn.php?token=z53220f4db923f9be617765daa09a17add78be97',
 
     // Opcional: completa tu correo si deseas mostrarlo en el footer
     CONTACT_EMAIL: '',

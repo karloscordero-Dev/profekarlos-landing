@@ -18,6 +18,7 @@ const Navbar = () => {
         { name: 'Metodología', link: '#metodologia' },
         { name: 'Resultados', link: '#resultados' },
         { name: 'Planes 2027', link: '#planes' },
+        { name: '1° y 2° Medio', link: '#medios-1-2' },
         { name: 'FAQ', link: '#faq' }
     ];
 

@@ -15,8 +15,17 @@ const PLAN_DETAILS = {
         title: 'Plan Anual Personalizado 2027',
         value: 379000,
         period: 'Abril – Noviembre · Rumbo a PAES Regular',
-        schedules: 'Anual Grupo 1 (Lunes 18:00 hrs) o Anual Grupo 2 (Miércoles 18:00 hrs)',
-        durationPhrase: 'durante el año'
+        schedules: 'Plan Anual (Lunes 18:00 hrs)',
+        durationPhrase: 'durante el año',
+        isPaes: true
+    },
+    medios: {
+        title: 'Bases Lectoras · 1º y 2º Medio',
+        value: 309000,
+        period: 'Marzo – Junio 2027 · Semestre 1',
+        schedules: 'Miércoles a las 18:00 hrs',
+        durationPhrase: 'durante el primer semestre',
+        isPaes: false
     }
 };
 
@@ -76,7 +85,9 @@ const Gracias = () => {
                             ¡Gracias por matricularte en ProfeKarlos!
                         </h1>
                         <p className="text-gray-300 text-base sm:text-lg font-light leading-relaxed">
-                            Tu pago a través de Flow fue registrado con éxito y tu cupo de Preventa 2027 quedó asegurado.
+                            {activePlan && activePlan.isPaes === false
+                                ? 'Tu pago a través de Flow fue registrado con éxito y tu cupo en Bases Lectoras · 1º y 2º Medio (Semestre 1) quedó asegurado.'
+                                : 'Tu pago a través de Flow fue registrado con éxito y tu cupo de Preventa 2027 quedó asegurado.'}
                         </p>
                     </div>
 
@@ -101,9 +112,18 @@ const Gracias = () => {
                         <div className="flex items-start gap-3.5 rounded-2xl bg-white/[0.03] border border-white/10 p-4">
                             <CalendarCheck className="w-5 h-5 text-brand-accent-gold shrink-0 mt-0.5" />
                             <div className="text-sm text-gray-300 font-light leading-relaxed">
-                                <strong className="text-white font-semibold">1. Confirma tu horario:</strong>{' '}
-                                Escríbeme ahora por WhatsApp con tu nombre y comprobante de Flow para asignarte a tu grupo{' '}
-                                {activePlan ? `(${activePlan.schedules})` : '(máximo 10 estudiantes por grupo)'}.
+                                {activePlan && activePlan.isPaes === false ? (
+                                    <>
+                                        <strong className="text-white font-semibold">1. Confirma tu matrícula:</strong>{' '}
+                                        Escríbeme ahora por WhatsApp con tu nombre y comprobante de Flow para confirmar tu inscripción en el grupo personalizado de los <strong className="text-white font-medium">miércoles a las 18:00 hrs</strong>.
+                                    </>
+                                ) : (
+                                    <>
+                                        <strong className="text-white font-semibold">1. Confirma tu horario:</strong>{' '}
+                                        Escríbeme ahora por WhatsApp con tu nombre y comprobante de Flow para asignarte a tu grupo{' '}
+                                        {activePlan ? `(${activePlan.schedules})` : '(máximo 10 estudiantes por grupo)'}.
+                                    </>
+                                )}
                             </div>
                         </div>
 
@@ -111,12 +131,21 @@ const Gracias = () => {
                             <BookOpen className="w-5 h-5 text-brand-accent-gold shrink-0 mt-0.5" />
                             <div className="text-sm text-gray-300 font-light leading-relaxed">
                                 <strong className="text-white font-semibold">2. Preparación previa al inicio:</strong>{' '}
-                                Una semana antes de comenzar las clases te contactaré para entregarte la{' '}
-                                <strong className="text-white font-medium">Bitácora de Competencia Lectora actualizada</strong>, el{' '}
-                                <strong className="text-white font-medium">ensayo de diagnóstico</strong> para medir tu nivel inicial y el{' '}
-                                <strong className="text-white font-medium">link de la app</strong> para traspasar tus respuestas. Además, tendremos una{' '}
-                                <strong className="text-white font-medium">&ldquo;Sesión Zero&rdquo;</strong> con el grupo para conocernos y explicarles cómo vamos a trabajar{' '}
-                                {activePlan ? activePlan.durationPhrase : 'durante el programa'}.
+                                {activePlan && activePlan.isPaes === false ? (
+                                    <>
+                                        Una semana antes de comenzar las clases te contactaré para coordinar nuestra{' '}
+                                        <strong className="text-white font-medium">&ldquo;Sesión Zero&rdquo;</strong> con el grupo, donde nos conoceremos y les explicaré cómo vamos a trabajar durante el primer semestre.
+                                    </>
+                                ) : (
+                                    <>
+                                        Una semana antes de comenzar las clases te contactaré para entregarte la{' '}
+                                        <strong className="text-white font-medium">Bitácora de Competencia Lectora actualizada</strong>, el{' '}
+                                        <strong className="text-white font-medium">ensayo de diagnóstico</strong> para medir tu nivel inicial y el{' '}
+                                        <strong className="text-white font-medium">link de la app</strong> para traspasar tus respuestas. Además, tendremos una{' '}
+                                        <strong className="text-white font-medium">&ldquo;Sesión Zero&rdquo;</strong> con el grupo para conocernos y explicarles cómo vamos a trabajar{' '}
+                                        {activePlan ? activePlan.durationPhrase : 'durante el programa'}.
+                                    </>
+                                )}
                             </div>
                         </div>
                     </div>
@@ -125,7 +154,9 @@ const Gracias = () => {
                     <div>
                         <a
                             href={getWhatsAppUrl(
-                                activePlan
+                                activePlan && activePlan.isPaes === false
+                                    ? 'Hola Profe Karlos, ya realicé mi matrícula por Flow en Bases Lectoras · 1º y 2º Medio y quiero confirmar mi inscripción.'
+                                    : activePlan
                                     ? `Hola Profe Karlos, ya realicé mi matrícula por Flow en el ${activePlan.title} y quiero confirmar mi horario.`
                                     : 'Hola Profe Karlos, ya realicé mi matrícula por Flow y quiero confirmar mi horario.'
                             )}
@@ -135,7 +166,11 @@ const Gracias = () => {
                             className="w-full inline-flex items-center justify-center gap-2 py-4 px-5 rounded-xl bg-brand-accent-gold hover:bg-yellow-300 text-brand-dark font-extrabold text-sm sm:text-base transition-colors shadow-[0_0_25px_rgba(255,215,0,0.2)]"
                         >
                             <MessageCircle className="w-5 h-5" />
-                            <span>Confirmar horario por WhatsApp</span>
+                            <span>
+                                {activePlan && activePlan.isPaes === false
+                                    ? 'Confirmar matrícula por WhatsApp'
+                                    : 'Confirmar horario por WhatsApp'}
+                            </span>
                         </a>
                     </div>
                 </div>

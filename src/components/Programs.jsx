@@ -92,11 +92,12 @@ const Programs = () => {
                     {plans.map((plan, idx) => (
                         <motion.div
                             key={plan.id}
+                            id={plan.id === 'intensivo' ? 'plan-intensivo' : 'plan-anual'}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: idx * 0.1 }}
-                            className="relative p-7 sm:p-10 md:p-11 rounded-3xl bg-[#0F0F0F] flex flex-col h-full transition-all duration-300 border-2 border-brand-accent-gold shadow-[0_0_45px_rgba(255,215,0,0.18)]"
+                            className="scroll-mt-24 relative p-7 sm:p-10 md:p-11 rounded-3xl bg-[#0F0F0F] flex flex-col h-full transition-all duration-300 border-2 border-brand-accent-gold shadow-[0_0_45px_rgba(255,215,0,0.18)]"
                         >
                             {/* Top Badge */}
                             <div className="flex justify-center mb-5">
